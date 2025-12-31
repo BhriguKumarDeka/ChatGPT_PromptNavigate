@@ -1,0 +1,327 @@
+/* --- THEME VARIABLES --- */
+:root {
+  --sidebar-width: 260px; /* Sidebar width tuned for desktop layout */
+  --toggle-top: 120px; /* Toggle button vertical offset */
+  --bg-sidebar: #f9f9f9;
+  --bg-hover: #ececec;
+  --bg-active: #e3e3e3;
+  --text-primary: #0d0d0d;
+  --text-secondary: #6b7280;
+  --border-subtle: #e5e5e5;
+  --border-focus: #0d0d0d;
+  --btn-primary-bg: #0d0d0d;
+  --btn-primary-text: #ffffff;
+  --badge-bg: #e5e5e5;
+  --shadow-sidebar: -1px 0 10px rgba(0, 0, 0, 0.05);
+  --active-indicator: rgba(13, 13, 13, 0.16);
+}
+html.dark {
+  --bg-sidebar: #171717;
+  --bg-hover: #212121;
+  --bg-active: #2f2f2f;
+  --text-primary: #ececec;
+  --text-secondary: #9ca3af;
+  --border-subtle: #424242;
+  --border-focus: #ffffff;
+  --btn-primary-bg: #f0f0f0;
+  --btn-primary-text: #000000;
+  --badge-bg: #424242;
+  --shadow-sidebar: -1px 0 10px rgba(0, 0, 0, 0.3);
+  --active-indicator: rgba(204, 204, 204, 0.2);
+}
+
+/* --- SIDEBAR CONTAINER --- */
+#chat-tree-sidebar {
+  position: fixed;
+  top: 56px; /* MOVED DOWN: Clears the top right buttons */
+  right: 0;
+  width: var(--sidebar-width); /* SLIMMER: Reduced from 320px */
+  height: calc(100vh - 56px); /* FIT: Height adjusted for top offset */
+
+  background-color: var(--bg-sidebar);
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); /* Top border added */
+  border-top-left-radius: 12px; /* Smooth corner */
+  box-shadow: var(--shadow-sidebar);
+
+  display: flex;
+  flex-direction: column;
+  z-index: 9998;
+  font-family: "Söhne", sans-serif;
+  font-size: 14px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(0);
+}
+
+#chat-tree-sidebar.collapsed {
+  transform: translateX(100%);
+}
+
+/* --- HEADER & SEARCH --- */
+#chat-tree-header {
+  padding: 1rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header-title {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-hover);
+  border-radius: 8px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.search-container:focus-within {
+  background-color: var(--bg-sidebar);
+  border: 2px solid var(--border-focus);
+  box-shadow: none;
+}
+
+#tree-search-input {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+
+.search-clear-btn,
+.search-nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear-btn:hover,
+.search-nav-btn:hover {
+  background-color: var(--bg-active);
+  color: var(--text-primary);
+}
+.search-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.search-nav-btn svg,
+.search-clear-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* --- NODES --- */
+#tree-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0 0.5rem;
+} /* Less padding */
+.tree-node {
+  padding: 8px 10px; /* Tighter items */
+  margin-bottom: 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.4;
+  color: var(--text-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tree-node:hover {
+  background-color: var(--bg-hover);
+}
+.tree-node.active-node {
+  background-color: var(--bg-active);
+  font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--active-indicator);
+}
+.node-index {
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 18px;
+  padding-top: 1px;
+}
+
+/* --- HIGHLIGHTS --- */
+.match-badge {
+  display: inline-block;
+  font-size: 9px;
+  text-transform: uppercase;
+  background-color: var(--badge-bg);
+  color: var(--text-primary);
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+mark.search-highlight {
+  background-color: var(--badge-bg);
+  color: var(--text-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+mark.search-highlight.active-mark {
+  background-color: var(--text-primary) !important;
+  color: var(--bg-sidebar) !important;
+  outline: 2px solid var(--border-subtle);
+  z-index: 10;
+  position: relative;
+}
+
+/* --- FOOTER --- */
+#tree-footer {
+  padding: 0.75rem;
+  background-color: var(--bg-sidebar);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 13px;
+}
+.sidebar-btn:hover {
+  background-color: var(--bg-hover);
+}
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  background-color: var(--btn-primary-bg);
+}
+.btn-danger:hover {
+  color: #ef4444;
+}
+
+/* --- CHECKBOXES --- */
+.tree-checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--text-secondary);
+  border-radius: 3px;
+  margin-top: 3px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.tree-checkbox:checked {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+.tree-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 3px;
+  height: 7px;
+  border: solid var(--bg-sidebar);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* --- TOGGLE BUTTON (Icon Tab) --- */
+#tree-toggle-btn {
+  position: fixed;
+  top: var(--toggle-top);
+  transform: translateY(-50%);
+  z-index: 9999;
+
+  /* Open Position */
+  right: var(--sidebar-width);
+
+  width: 40px;
+  height: 40px;
+  border-radius: 8px 0 0 8px;
+
+  background-color: var(--bg-sidebar);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--bg-sidebar);
+
+  cursor: pointer;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s,
+    color 0.2s;
+}
+
+#tree-toggle-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* FIX FOR STROKED ICONS */
+#tree-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor; /* Use stroke for color */
+  fill: none; /* No fill */
+  stroke-width: 2; /* Make it slightly bolder than 1.5 for visibility */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+/* --- CLOSED STATE --- */
+#tree-toggle-btn.closed {
+  right: 0;
+  border-right: 1px solid var(--border-subtle);
+  border-radius: 8px 0 0 8px;
+  opacity: 0.8;
+  width: 44px;
+}
+
+#tree-toggle-btn.closed:hover {
+  opacity: 1;
+  background-color: var(--bg-active);
+}
+
+/* --- MAGIC FADE --- */
+@keyframes magicFade {
+  0% {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+    border-left: 3px solid var(--text-primary);
+  }
+  100% {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0), transparent);
+    border-left: 3px solid transparent;
+  }
+}
+.magic-highlight {
+  animation: magicFade 2s ease-out forwards;
+}

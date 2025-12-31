@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT PromptNavigator",
+  "version": "1.0.0",
+  "description": "Adds a searchable sidebar tree, highlight navigation, and PDF/Markdown export to ChatGPT.",
+  "author": "BhriguKumarDeka",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "html2pdf.bundle.min.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_icon": "icons/PromptNavigateIcon16.png",
+    "default_title": "Open PromptNavigate"
+  },
+  "icons": {
+    "16": "icons/PromptNavigateIcon16.png",
+    "24": "icons/PromptNavigateIcon24.png",
+    "32": "icons/PromptNavigateIcon32.png",
+    "48": "icons/PromptNavigateIcon48.png"
+  }
+}
